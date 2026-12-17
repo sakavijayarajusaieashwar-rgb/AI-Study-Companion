@@ -1,0 +1,12 @@
+{
+  "name": "study-companion-frontend-workspace",
+  "private": true,
+  "workspaces": [
+    "ai-study-companion"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace ai-study-companion --",
+    "build": "npm run build --workspace ai-study-companion",
+    "lint": "npm run lint --workspace ai-study-companion"
+  }
+}
