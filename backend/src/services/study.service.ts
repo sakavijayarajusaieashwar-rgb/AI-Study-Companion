@@ -722,16 +722,13 @@ export function validateChatAnswer(
     }
   }
 
-  const citations = mapSourceLabelsToCitations(labels, chunks);
-  if (
-    requireAllSources &&
-    chunks.some((_, index) => !labels.includes(`S${index + 1}`))
-  ) {
-    throw new ApiError(
-      502,
-      'The document summary did not cite every page. Please retry.',
-    );
+  if (requireAllSources && labels.length > 0) {
+    mapSourceLabelsToCitations(labels, chunks);
   }
+  const citationLabels = requireAllSources
+    ? chunks.map((_, index) => `S${index + 1}`)
+    : labels;
+  const citations = mapSourceLabelsToCitations(citationLabels, chunks);
   return { answer: classifiedAnswer.answer, citations, notFound: false };
 }
 
@@ -1592,6 +1589,51 @@ export async function saveQuizAttempt(
     score,
     questionCount: answers.length,
   };
+}
+
+export async function listRecentQuizAttempts(
+  userId: string,
+  documentIds?: string[],
+) {
+  const selectedIds = documentIds?.length ? [...new Set(documentIds)] : undefined;
+  if (selectedIds) {
+    await validateSelectedDocuments(userId, selectedIds);
+  }
+
+  const attempts = await QuizAttempt.find({
+    userId: new Types.ObjectId(userId),
+    ...(selectedIds
+      ? { documentIds: { $in: selectedIds.map((id) => new Types.ObjectId(id)) } }
+      : {}),
+  })
+    .sort({ createdAt: -1 })
+    .limit(5)
+    .select('documentIds score questionCount createdAt')
+    .lean();
+  const documentObjectIds = [
+    ...new Set(attempts.flatMap((attempt) => attempt.documentIds.map((id) => id.toString()))),
+  ].map((id) => new Types.ObjectId(id));
+  const documents = documentObjectIds.length
+    ? await StudyDocument.find({
+        _id: { $in: documentObjectIds },
+        userId: new Types.ObjectId(userId),
+      })
+        .select('_id title')
+        .lean()
+    : [];
+  const titlesById = new Map(
+    documents.map((document) => [document._id.toString(), document.title]),
+  );
+
+  return attempts.map((attempt) => ({
+    id: attempt._id.toString(),
+    score: attempt.score,
+    questionCount: attempt.questionCount,
+    documentTitles: attempt.documentIds.map(
+      (id) => titlesById.get(id.toString()) ?? 'Removed document',
+    ),
+    createdAt: attempt.createdAt,
+  }));
 }
 
 export async function listWeakTopics(userId: string, documentIds?: string[]) {

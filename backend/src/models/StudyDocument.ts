@@ -11,6 +11,7 @@ export interface StudyDocumentRecord {
   filename: string;
   contentType: string;
   size: number;
+  pageCount: number;
   gridFsId: Types.ObjectId;
   extractedText: string;
   extractedPages: ExtractedPage[];
@@ -28,6 +29,7 @@ const studyDocumentSchema = new Schema<StudyDocumentRecord>(
     filename: { type: String, required: true, maxlength: 255 },
     contentType: { type: String, required: true },
     size: { type: Number, required: true },
+    pageCount: { type: Number, required: true, min: 1 },
     gridFsId: { type: Schema.Types.ObjectId, required: true, unique: true },
     extractedText: { type: String, required: true, maxlength: 500_000 },
     extractedPages: [

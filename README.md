@@ -50,6 +50,7 @@ FRONTEND_ORIGIN=http://localhost:5173
 ```
 
 Use the connection string provided by Atlas and URL-encode special characters in the database password. Keep `.env` and API keys private; do not commit them or paste them into chat. Allow your development IP address in Atlas Network Access.
+For local development, the backend accepts `localhost` and `127.0.0.1` as equivalent frontend hosts on the configured port; deployed origins remain restricted to `FRONTEND_ORIGIN`.
 Streaming chat uses the primary Gemini model with minimal thinking for Gemini 3.5 and low thinking for other Gemini 3 models. Gemini requests time out after `GEMINI_TIMEOUT_MS`; chat retries temporary 503 errors with backoff before returning `AI is busy, try again.` Quiz and revision-plan generation use the configured fallback model after a primary-model 503.
 
 Start the API:

@@ -97,17 +97,20 @@ export async function extractPdfPages(buffer: Buffer): Promise<ExtractedPage[]> 
 async function extractText(file: UploadedStudyFile): Promise<{
   text: string;
   pages: ExtractedPage[];
+  pageCount: number;
   contentType: string;
   textTruncated: boolean;
 }> {
   const filename = file.originalname.toLowerCase();
   let extractedText: string;
   let extractedPages: ExtractedPage[];
+  let pageCount: number;
   let contentType: string;
 
   if (filename.endsWith('.pdf')) {
     validatePdfUploadMetadata(file);
     extractedPages = await extractPdfPages(file.buffer);
+    pageCount = extractedPages.length;
     extractedText = extractedPages
       .map((page) => page.text)
       .filter((text) => text.length > 0)
@@ -129,6 +132,7 @@ async function extractText(file: UploadedStudyFile): Promise<{
     }
     contentType = filename.endsWith('.md') ? 'text/markdown' : 'text/plain';
     extractedPages = [{ pageNumber: 1, text: extractedText.trim() }];
+    pageCount = 1;
   }
 
   extractedText = extractedText.trim();
@@ -149,6 +153,7 @@ async function extractText(file: UploadedStudyFile): Promise<{
   return {
     text: extractedText.slice(0, MAX_EXTRACTED_TEXT_LENGTH),
     pages: extractedPages,
+    pageCount,
     contentType,
     textTruncated,
   };
@@ -197,6 +202,7 @@ export async function createStudyDocument(
       filename,
       contentType: extracted.contentType,
       size: file.size,
+      pageCount: extracted.pageCount,
       gridFsId: uploadStream.id,
       extractedText: extracted.text,
       extractedPages: extracted.pages,
@@ -214,7 +220,7 @@ export async function createStudyDocument(
       filename: document.filename,
       contentType: document.contentType,
       size: document.size,
-      pageCount: extracted.pages.length,
+      pageCount: document.pageCount,
       textTruncated: document.textTruncated,
       processingStatus: document.processingStatus,
       createdAt: document.createdAt,
@@ -370,8 +376,27 @@ export function queueDocumentProcessing(userId: string, documentId: string): voi
 export async function listStudyDocuments(userId: string) {
   const documents = await StudyDocument.find({ userId })
     .sort({ createdAt: -1 })
-    .select('-extractedText -extractedPages -gridFsId -processingStartedAt')
+    .select('_id title filename contentType size pageCount textTruncated processingStatus processingError createdAt')
     .lean();
+
+  const legacyDocumentIds = documents
+    .filter((document) => !document.pageCount)
+    .map((document) => document._id);
+  const legacyPageCounts = legacyDocumentIds.length
+    ? await DocumentChunk.aggregate<{ _id: Types.ObjectId; pageCount: number }>([
+        {
+          $match: {
+            userId: new Types.ObjectId(userId),
+            documentId: { $in: legacyDocumentIds },
+          },
+        },
+        { $group: { _id: '$documentId', pageNumbers: { $addToSet: '$pageNumber' } } },
+        { $project: { pageCount: { $size: '$pageNumbers' } } },
+      ])
+    : [];
+  const legacyPageCountById = new Map(
+    legacyPageCounts.map((entry) => [entry._id.toString(), entry.pageCount]),
+  );
 
   return documents.map((document) => ({
     id: document._id.toString(),
@@ -379,7 +404,8 @@ export async function listStudyDocuments(userId: string) {
     filename: document.filename,
     contentType: document.contentType,
     size: document.size,
-    pageCount: document.extractedPages.length,
+    pageCount:
+      document.pageCount || legacyPageCountById.get(document._id.toString()) || 0,
     textTruncated: document.textTruncated,
     processingStatus: document.processingStatus ?? 'ready',
     ...(document.processingError ? { processingError: document.processingError } : {}),

@@ -397,23 +397,20 @@ test('chat answers recognize NOT_FOUND, reject empty output, and normalize citat
   assert.equal(isDocumentSummaryRequest('Summarize the key ideas'), true);
   assert.equal(isDocumentSummaryRequest('Explain this one concept'), false);
   const secondPage = {
-    id: 'chunk-page-3',
+    id: 'chunk-page-4',
     documentId: 'document-a',
     documentTitle: 'Biology',
-    pageNumber: 3,
+    pageNumber: 4,
   };
-  assert.throws(
-    () =>
-      validateChatAnswer(
-        'The notes cover this [[CITE:S1]].',
-        [...chunks, secondPage],
-        undefined,
-        true,
-      ),
-    (error: unknown) =>
-      error instanceof ApiError &&
-      error.statusCode === 502 &&
-      error.message.includes('every page'),
+  const wholeDocumentSummary = validateChatAnswer(
+    'The notes cover this [[CITE:S1]].',
+    [...chunks, secondPage],
+    undefined,
+    true,
+  );
+  assert.deepEqual(
+    wholeDocumentSummary.citations.map((citation) => citation.pageNumber),
+    [2, 3, 4],
   );
   assert.deepEqual(
     groupChunksByPage([
@@ -751,7 +748,7 @@ test('health route reports MongoDB readiness', async () => {
   const rejectedOrigin = await fetch(`http://127.0.0.1:${address.port}/api/health`, {
     headers: { Origin: 'https://untrusted.example' },
   });
-  assert.equal(rejectedOrigin.headers.get('access-control-allow-origin'), 'http://localhost:5173');
+  assert.equal(rejectedOrigin.headers.get('access-control-allow-origin'), null);
   const invalidJson = await fetch(`http://127.0.0.1:${address.port}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

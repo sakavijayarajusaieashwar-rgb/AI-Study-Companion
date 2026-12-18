@@ -1051,3 +1051,114 @@ input:focus, textarea:focus, select:focus { border-color: #568265; box-shadow: 0
   .theme-toggle { width: 44px; height: 44px; }
   .workspace-content { padding: 28px 16px 48px; }
 }
+/* ===== Dark mode fixes ===== */
+:root[data-theme='dark'] {
+  --accent-text: #8ad1a0;
+  --progress-fill: #5fbf8a;
+  --chip-bg: #263a2d;
+  --chip-text: #cfe6d5;
+}
+
+/* Top bar matches the page */
+:root[data-theme='dark'] .workspace-header {
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border);
+}
+:root[data-theme='dark'] .breadcrumb strong { color: var(--text); }
+:root[data-theme='dark'] .status-dot { box-shadow: 0 0 0 3px #263a2d; }
+
+/* Pills and chips */
+:root[data-theme='dark'] .context-pill,
+:root[data-theme='dark'] .source-chip {
+  border-color: var(--border);
+  color: var(--chip-text);
+  background: var(--chip-bg);
+}
+
+/* Sidebar hover, active and icons */
+:root[data-theme='dark'] .sidebar-link { color: var(--text-muted); }
+:root[data-theme='dark'] .sidebar-link:hover {
+  color: var(--text);
+  background: #223029;
+}
+:root[data-theme='dark'] .sidebar-link.is-active {
+  color: var(--accent-text);
+  background: var(--chip-bg);
+}
+:root[data-theme='dark'] .sidebar-link.is-active .nav-icon,
+:root[data-theme='dark'] .sidebar-link:hover .nav-icon { color: var(--accent-text); }
+:root[data-theme='dark'] .nav-glyph { color: var(--text-muted); }
+:root[data-theme='dark'] .storage-link,
+:root[data-theme='dark'] .account-tabs button:hover,
+:root[data-theme='dark'] .account-tabs button.is-active { color: var(--accent-text); }
+:root[data-theme='dark'] .account-tabs button:hover,
+:root[data-theme='dark'] .account-tabs button.is-active { background: var(--chip-bg); }
+
+/* Pale icon boxes and avatars */
+:root[data-theme='dark'] .summary-icon,
+:root[data-theme='dark'] .avatar,
+:root[data-theme='dark'] .welcome-spark,
+:root[data-theme='dark'] .message-avatar,
+:root[data-theme='dark'] .empty-art,
+:root[data-theme='dark'] .tool-empty .empty-icon {
+  color: var(--accent-text);
+  background: var(--chip-bg);
+}
+:root[data-theme='dark'] .chat-message.user .message-avatar { color: var(--text); background: #2a352e; }
+:root[data-theme='dark'] .summary-divider { background: var(--border); }
+
+/* Progress bars (Firefox and Chrome) */
+progress {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--border);
+}
+progress::-webkit-progress-bar { background: var(--border); border-radius: 999px; }
+progress::-webkit-progress-value { background: var(--primary); border-radius: 999px; }
+progress::-moz-progress-bar { background: var(--primary); border-radius: 999px; }
+:root[data-theme='dark'] progress,
+:root[data-theme='dark'] progress::-webkit-progress-bar { background: #2b3a31; }
+:root[data-theme='dark'] progress::-webkit-progress-value { background: var(--progress-fill); }
+:root[data-theme='dark'] progress::-moz-progress-bar { background: var(--progress-fill); }
+
+/* Chat */
+:root[data-theme='dark'] .chat-citations button {
+  border-color: var(--border);
+  color: var(--accent-text);
+  background: var(--chip-bg);
+}
+:root[data-theme='dark'] .chat-citation-pages button { background: transparent; }
+:root[data-theme='dark'] .chat-citations button:hover { background: #2f4637; }
+:root[data-theme='dark'] .markdown-answer a { color: var(--accent-text); }
+:root[data-theme='dark'] .markdown-answer :is(h1, h2, h3, h4, h5, h6) { color: var(--text); }
+:root[data-theme='dark'] .markdown-answer blockquote { border-color: var(--border); }
+:root[data-theme='dark'] .chat-message.user > div { background: #223a2b; }
+
+/* Quiz answers */
+:root[data-theme='dark'] .answer-option.is-correct { border-color: #3f7a55; color: var(--text); background: #1f3a2a; }
+:root[data-theme='dark'] .answer-option.is-incorrect { border-color: #8a4a44; color: var(--text); background: #3a2523; }
+:root[data-theme='dark'] .answer-option.is-selected { border-color: #5a8f6c; color: var(--text); }
+:root[data-theme='dark'] .option-marker { border-color: var(--border); color: var(--text-muted); }
+:root[data-theme='dark'] .answer-explanation strong { color: #ffaaa3; }
+:root[data-theme='dark'] .answer-explanation.correct-text strong { color: var(--accent-text); }
+
+/* Empty states and hover colours */
+:root[data-theme='dark'] .empty-library h3,
+:root[data-theme='dark'] .tool-empty h2,
+:root[data-theme='dark'] .schedule-copy > small { color: var(--text); }
+:root[data-theme='dark'] .icon-button:hover:not(:disabled) { color: #ffaaa3; background: #3b2725; }
+:root[data-theme='dark'] .header-action-button:hover,
+:root[data-theme='dark'] .theme-toggle:hover,
+:root[data-theme='dark'] .sidebar-collapse-toggle:hover { color: var(--accent-text); background: #223029; }
+:root[data-theme='dark'] .pdf-drop-zone:hover,
+:root[data-theme='dark'] .pdf-drop-zone.is-active { background: var(--chip-bg); }
+:root[data-theme='dark'] .saved-plan-list button:hover,
+:root[data-theme='dark'] .saved-plan-list button[aria-pressed='true'] { background: var(--chip-bg); }
+
+/* Accessible focus ring in dark mode */
+:root[data-theme='dark'] :is(button, a, input, textarea, select):focus-visible {
+  outline-color: var(--focus-ring);
+}

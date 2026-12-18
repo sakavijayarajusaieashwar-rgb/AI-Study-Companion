@@ -11,8 +11,16 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 export const app = express();
 
+const frontendUrl = new URL(env.FRONTEND_ORIGIN);
+const allowedFrontendOrigins = [frontendUrl.origin];
+if (frontendUrl.hostname === 'localhost' || frontendUrl.hostname === '127.0.0.1') {
+  frontendUrl.hostname =
+    frontendUrl.hostname === 'localhost' ? '127.0.0.1' : 'localhost';
+  allowedFrontendOrigins.push(frontendUrl.origin);
+}
+
 app.use(helmet());
-app.use(cors({ origin: env.FRONTEND_ORIGIN }));
+app.use(cors({ origin: allowedFrontendOrigins }));
 app.use(express.json({ limit: '100kb' }));
 app.use(morgan('dev'));
 
