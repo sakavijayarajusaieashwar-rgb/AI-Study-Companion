@@ -4,7 +4,7 @@
 
 Study Companion is a full-stack, AI-powered study workspace. Every answer cites the document and page it came from, and when your notes don't cover a question, it says so instead of guessing.
 
-**Live demo:** https://ai-study-companion-vigp-lobk6joqy.vercel.app &nbsp;|&nbsp; **Backend health:** `https://ai-study-companion-qo2a.onrender.com/api/health`
+**Live demo:** https://ai-study-companion-vigp-lobk6joqy.vercel.app &nbsp;|&nbsp; **Backend health:** https://ai-study-companion-qo2a.onrender.com/api/health
 
 > The backend runs on a free tier that sleeps when idle. The first request can take up to a minute to wake it.
 
