@@ -97,7 +97,7 @@ The health check is at `http://localhost:4000/api/health`.
 ### 2. Frontend
 
 ```bash
-cd frontend/ai-study-companion
+cd frontend
 npm install
 npm run dev
 ```
@@ -113,7 +113,7 @@ npm run build
 npm test
 
 # Frontend
-cd frontend/ai-study-companion
+cd frontend
 npm run lint
 npm run build
 ```
@@ -149,7 +149,7 @@ Set these on the backend service. Never put backend secrets in Vercel.
 
 1. **MongoDB Atlas:** create a least-privilege database user and allow the backend's network access.
 2. **Render (backend):** create a Node web service rooted at `backend/`. Build with `npm ci && npm run build`, start with `npm start`, and add the variables above. The health check is `/api/health`, which returns 503 until MongoDB is connected.
-3. **Vercel (frontend):** set the root to `frontend/ai-study-companion/`, build with `npm run build`, publish `dist/`, and set `VITE_API_URL` to your Render API URL ending in `/api`.
+3. **Vercel (frontend):** set the root to `frontend/`, build with `npm run build`, publish `dist/`, and set `VITE_API_URL` to your Render API URL ending in `/api`.
 4. **Close the loop:** set the backend's `FRONTEND_ORIGIN` to the real Vercel domain and redeploy the backend.
 
 ### Vector Search index
