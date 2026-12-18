@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
-import { getErrorMessage } from '../api/getErrorMessage'
+import { getErrorMessage } from '../utils/getErrorMessage'
 import { AccountPage } from '../components/AccountPage'
 import { MarkdownAnswer } from '../components/MarkdownAnswer'
 import {
@@ -18,8 +18,8 @@ import {
   type StudyCitation,
   type StudyDocument,
   type StudyMessage,
-} from '../api/studyApi'
-import { useAuth } from '../context/useAuth'
+} from '../services/studyApi'
+import { useAuth } from '../hooks/useAuth'
 
 type DashboardView = 'library' | 'chat' | 'quiz' | 'plan' | 'progress' | 'account'
 type NavigationIconName = 'library' | 'chat' | 'quiz' | 'plan' | 'progress'

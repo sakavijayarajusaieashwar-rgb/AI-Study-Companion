@@ -1,5 +1,3 @@
-import { createContext } from 'react'
-
 export type AppearanceTheme = 'light' | 'dark' | 'system'
 
 export interface StudyPreferences {
@@ -30,5 +28,3 @@ export interface AuthContextValue {
   updateUser: (user: AuthUser) => void
   logout: () => void
 }
-
-export const AuthContext = createContext<AuthContextValue | null>(null)

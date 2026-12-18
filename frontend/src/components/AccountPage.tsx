@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import { axiosClient } from '../api/axiosClient'
-import { getErrorMessage } from '../api/getErrorMessage'
-import type { AppearanceTheme, AuthUser } from '../context/AuthContext'
+import { axiosClient } from '../services/axiosClient'
+import { getErrorMessage } from '../utils/getErrorMessage'
+import type { AppearanceTheme, AuthUser } from '../types/auth'
 
 type AccountTab = 'profile' | 'security' | 'appearance' | 'preferences' | 'privacy'
 type AccountStats = { documents: number; quizzes: number; plans: number }

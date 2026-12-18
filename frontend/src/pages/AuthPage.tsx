@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { getErrorMessage } from '../api/getErrorMessage'
-import { useAuth } from '../context/useAuth'
+import { getErrorMessage } from '../utils/getErrorMessage'
+import { useAuth } from '../hooks/useAuth'
 
 interface AuthPageProps {
   mode: 'login' | 'signup'

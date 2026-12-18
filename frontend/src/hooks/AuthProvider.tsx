@@ -5,8 +5,9 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { axiosClient } from '../api/axiosClient'
-import { AuthContext, type AuthResponse, type AuthUser } from './AuthContext'
+import { axiosClient } from '../services/axiosClient'
+import type { AuthResponse, AuthUser } from '../types/auth'
+import { AuthContext } from './AuthContext'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null)

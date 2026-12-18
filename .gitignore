@@ -3,6 +3,7 @@ node_modules/
 .env.*
 !.env.example
 dist/
+.vite/
 build/
 *.log
 .DS_Store
